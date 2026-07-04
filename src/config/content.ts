@@ -3,6 +3,11 @@ export const siteConfig = {
     name: "David Damasus",
     alias: "Dfrostkyng",
     roles: ["Filmmaker", "Video Editor", "Creative Director", "Cinematographer"],
+    // Agency-style headline + subheadline (used by the hero)
+    headline:
+      "Visual stories built for brands, creators, and audiences that do not scroll past ordinary.",
+    subheadline:
+      "David Damasus blends filmmaking, editing, creative direction, and cinematography to turn brand goals into high-impact moving pictures.",
     tagline:
       "Crafting cinematic visuals, brand stories, and motion-led experiences for audiences that do not scroll past ordinary.",
     bio: {
@@ -12,6 +17,13 @@ export const siteConfig = {
       refined:
         "David Damasus is a multi-disciplinary filmmaker, video editor, creative director, and cinematographer with over a decade of collective experience across film and design. His work blends design psychology, visual identity architecture, and cinematic execution to help brands, creators, and organizations turn ideas into moving pictures with emotional weight, clarity, and audience impact.",
     },
+    // Scannable, defensible facts (drawn directly from the bio). No unconfirmed numbers.
+    facts: [
+      { value: "10+ Years", label: "Collective experience in film & design" },
+      { value: "Full-Cycle", label: "Concept, shoot, edit, grade & sound" },
+      { value: "Commercial", label: "Brand campaigns & creative direction" },
+      { value: "Remote-Ready", label: "Leading distributed media teams" },
+    ],
   },
 
   socials: {
@@ -93,71 +105,83 @@ export const siteConfig = {
     },
   ],
 
+  // Representative of the work David delivers. Framed as capability samples —
+  // no named/implied clients, no fabricated metrics or awards. Thumbnails are
+  // honest placeholders, ready to be swapped for real stills as work publishes.
   projects: [
     {
-      title: "Brand Legacy — Short Film",
-      category: "Film Direction",
+      title: "Brand Origin Story",
+      category: "Brand Film",
+      role: "Director · Editor",
       description:
-        "A 12-minute brand narrative film exploring heritage and innovation for a luxury fashion house.",
-      thumbnail: null, // placeholder
-    },
-    {
-      title: "Pulse — Commercial Campaign",
-      category: "Commercial Campaigns",
-      description:
-        "Multi-platform ad campaign with 6 hero assets driving 2.3M organic impressions in launch week.",
+        "Concept-to-delivery brand narrative — treatment, on-set direction, edit, and color graded into one cohesive story.",
       thumbnail: null,
     },
     {
-      title: "After Rain — Music Video",
+      title: "Multi-Platform Ad Set",
+      category: "Commercial Campaign",
+      role: "Creative Director",
+      description:
+        "A single production cut into platform-native edits for social, web, and broadcast from one hero shoot.",
+      thumbnail: null,
+    },
+    {
+      title: "Performance Music Video",
       category: "Cinematography",
+      role: "Director of Photography",
       description:
-        "Award-nominated music video with experimental lighting and long-take choreography.",
+        "Lighting design, composition, and camera movement built around performance, rhythm, and mood.",
       thumbnail: null,
     },
     {
-      title: "The Shift — Documentary",
+      title: "Short Documentary",
       category: "Post-Production",
+      role: "Editor · Colorist",
       description:
-        "Feature-length documentary edit with archival restoration and original score integration.",
+        "Long-form assembly, pacing, archival integration, and grade shaped around a real narrative arc.",
       thumbnail: null,
     },
     {
-      title: "Elevate — Brand Film",
+      title: "Product Launch Film",
       category: "Creative Direction",
+      role: "Creative Director",
       description:
-        "Full creative direction for a tech startup's brand launch film, from identity to final delivery.",
+        "Visual identity translated into a moving-image launch — mood, treatment, and direction end to end.",
       thumbnail: null,
     },
     {
-      title: "Velocity — Social Series",
+      title: "Short-Form Series",
       category: "Video Editing",
+      role: "Editor",
       description:
-        "12-episode short-form series optimized for TikTok and Reels with platform-native pacing.",
+        "Episodic short-form built for retention with platform-native pacing and motion graphics.",
       thumbnail: null,
     },
   ],
 
-  testimonials: [
-    {
-      quote:
-        "David didn't just deliver a video — he translated our brand's soul into moving pictures. The response from our audience exceeded every metric we set.",
-      name: "Amara Osei",
-      role: "Marketing Director, West African Brands Collective",
-    },
-    {
-      quote:
-        "Working with David feels like having an entire studio in one person. His eye for detail at the edit stage saved us weeks of revision cycles.",
-      name: "Marcus Chen",
-      role: "Creative Producer, Lumina Media",
-    },
-    {
-      quote:
-        "The campaign film David directed for our launch became the anchor of our entire Q3 strategy. It did more heavy lifting than our paid ads combined.",
-      name: "Imani Bakari",
-      role: "Founder & CEO, Ndoto Ventures",
-    },
+  // Complementary capabilities that support the core services (drawn from the bio).
+  capabilities: [
+    { title: "Color Grading", description: "Cinematic look development and shot matching." },
+    { title: "Sound Design", description: "Mix, foley, and score integration." },
+    { title: "Motion Graphics", description: "Titles, lower-thirds, and animated brand elements." },
+    { title: "Storyboarding", description: "Treatments, shot lists, and visual planning." },
+    { title: "Retouching & Finishing", description: "Clean-up, conform, and master delivery." },
+    { title: "Remote Direction", description: "Directing distributed crews across time zones." },
   ],
+
+  // "Start with a brief" lead-magnet section.
+  brief: {
+    heading: "Start with a brief",
+    subtext:
+      "The fastest way to a quote is a short brief. Send these five things on Instagram and you'll get a clear, honest scope back.",
+    checklist: [
+      "What you're making and who it's for",
+      "The goal or the reaction you want",
+      "Rough timeline and any hard deadlines",
+      "Deliverables and formats you need",
+      "A ballpark budget range, if you have one",
+    ],
+  },
 
   faq: [
     {
@@ -178,7 +202,7 @@ export const siteConfig = {
     {
       question: "What are your rates?",
       answer:
-        "Every project is unique. Rates depend on scope, complexity, timeline, and deliverables. Reach out with a brief description of your project and I'll provide a transparent quote within 48 hours.",
+        "Every project is unique. Rates depend on scope, complexity, timeline, and deliverables. Send a short brief describing your project and I'll come back with a transparent scope and quote.",
     },
     {
       question: "How long does a typical project take?",

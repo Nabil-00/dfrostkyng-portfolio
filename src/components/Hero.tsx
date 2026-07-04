@@ -1,118 +1,129 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Eye, ArrowRight, ChevronDown } from "lucide-react";
+import { Eye, MessageCircle, Play } from "lucide-react";
 import { siteConfig } from "@/config/content";
 import SocialLinks from "./SocialLinks";
 
-const roleIcons: Record<string, string> = {
-  Filmmaker: "🎬",
-  "Video Editor": "✂️",
-  "Creative Director": "🎨",
-  Cinematographer: "📷",
-};
-
 export default function Hero() {
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-20">
-      {/* Background ambient effects */}
-      <div className="absolute inset-0 bg-radial-amber" />
-      <div className="absolute inset-0 bg-radial-green" />
-
-      {/* Subtle grid lines */}
+    <section className="relative flex flex-col items-center overflow-hidden pt-32 pb-20 md:pt-40">
+      {/* Background layers */}
+      <div className="absolute inset-0 bg-radial-gold" />
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute inset-0 opacity-[0.02]"
         style={{
           backgroundImage:
-            "linear-gradient(rgba(132,169,140,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(132,169,140,0.3) 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+            "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
+          backgroundSize: "100px 100px",
         }}
       />
 
-      <div className="container-cinematic relative z-10 text-center py-20">
-        {/* Role stack with icons */}
+      <div className="container-cinematic relative z-10 text-center">
+        {/* Credibility badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-8"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="flex justify-center mb-8"
         >
-          {siteConfig.client.roles.map((role) => (
-            <span
-              key={role}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs md:text-sm font-medium border border-brand-border bg-[#162520]/80 text-brand-text-secondary"
-            >
-              <span>{roleIcons[role] || ""}</span>
-              {role}
-            </span>
-          ))}
+          <span className="badge-credibility">
+            <span className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
+            Cinematic Direction • Editing • Brand Films
+          </span>
         </motion.div>
 
-        {/* Name */}
+        {/* Headline */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-          className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-brand-text mb-6 leading-[1.05]"
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="mx-auto max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-brand-text mb-6"
         >
-          DAVID{" "}
-          <span className="text-gradient-amber">DAMASUS</span>
+          Visual stories built for brands, creators, and audiences that{" "}
+          <span className="text-gradient-gold">don&apos;t scroll past ordinary.</span>
         </motion.h1>
 
-        {/* Tagline */}
+        {/* Subheadline */}
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="text-lg md:text-xl text-brand-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed"
+          transition={{ duration: 0.7, delay: 0.45 }}
+          className="text-base md:text-lg text-brand-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          {siteConfig.client.tagline}
+          {siteConfig.client.subheadline}
         </motion.p>
 
         {/* CTAs */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 1.0 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+          transition={{ duration: 0.6, delay: 0.6 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10"
         >
-          <a href="#work" className="btn-primary">
+          <a href="#work" className="btn-primary w-full sm:w-auto justify-center">
             <Eye className="w-4 h-4" />
             View Selected Work
           </a>
-          <a href="#cta" className="btn-secondary">
-            Start a Project
-            <ArrowRight className="w-4 h-4" />
+          <a
+            href={siteConfig.socials.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-secondary w-full sm:w-auto justify-center"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Message on Instagram
           </a>
         </motion.div>
 
-        {/* Social proof row */}
+        {/* Social row */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 1.2 }}
-          className="flex flex-col items-center gap-3"
+          transition={{ duration: 0.6, delay: 0.8 }}
+          className="flex flex-col items-center gap-3 mb-16"
         >
-          <SocialLinks iconClassName="w-5 h-5" className="gap-5" />
-          <p className="text-xs text-brand-text-secondary/60">
-            Follow @dfrostkyng across platforms
+          <SocialLinks iconClassName="w-5 h-5" className="gap-5 justify-center" />
+          <p className="text-xs text-brand-text-secondary tracking-wider uppercase">
+            Follow @dfrostkyng
           </p>
         </motion.div>
       </div>
 
-      {/* Scroll indicator */}
+      {/* Showreel / media placeholder — the site's single showreel slot */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 1.5 }}
-        className="absolute bottom-8"
+        initial={{ opacity: 0, y: 32 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        className="container-cinematic relative z-10"
       >
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+        <div
+          className="relative aspect-video max-w-5xl mx-auto rounded-2xl overflow-hidden group cursor-pointer"
+          style={{
+            boxShadow:
+              "0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.07)",
+          }}
         >
-          <ChevronDown className="w-5 h-5 text-brand-text-secondary/40" />
-        </motion.div>
+          {/* Gradient placeholder */}
+          <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] via-[#141414] to-[#0C0C0C]" />
+          <div
+            className="absolute inset-0 opacity-5"
+            style={{
+              backgroundImage:
+                "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)",
+            }}
+          />
+
+          {/* Play affordance */}
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
+            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center backdrop-blur-sm group-hover:bg-brand-accent/25 group-hover:border-brand-accent/50 transition-all duration-300">
+              <Play className="w-8 h-8 md:w-9 md:h-9 text-brand-accent ml-1" />
+            </div>
+            <p className="text-brand-text-secondary text-xs md:text-sm tracking-wide">
+              Showreel placeholder — replace with Vimeo / YouTube embed
+            </p>
+          </div>
+        </div>
       </motion.div>
     </section>
   );

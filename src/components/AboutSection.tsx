@@ -1,91 +1,80 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, Film, Megaphone, Globe } from "lucide-react";
-import SectionHeader from "./SectionHeader";
+import { User } from "lucide-react";
 import { siteConfig } from "@/config/content";
-
-const credibilityCards = [
-  {
-    icon: Clock,
-    title: "10+ Years",
-    subtitle: "Collective Experience",
-    description: "Across film, design, and creative direction.",
-  },
-  {
-    icon: Film,
-    title: "Full-Cycle",
-    subtitle: "Video Production",
-    description: "Concept through delivery, every frame intentional.",
-  },
-  {
-    icon: Megaphone,
-    title: "Commercial",
-    subtitle: "Brand Campaigns",
-    description: "High-impact creative that drives audience engagement.",
-  },
-  {
-    icon: Globe,
-    title: "Remote",
-    subtitle: "Creative Direction",
-    description: "Leading distributed teams across time zones.",
-  },
-];
 
 export default function AboutSection() {
   return (
-    <section id="about" className="section-padding">
+    <section id="about" className="section-padding bg-brand-bg">
       <div className="container-cinematic">
-        <SectionHeader
-          label="About"
-          title="The person behind the frame"
-          centered={false}
-        />
+        {/* Label */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.6 }}
+          className="mb-14"
+        >
+          <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-4">
+            About
+          </span>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-text tracking-tight">
+            The person behind the frame
+          </h2>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start">
           {/* Bio text */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.7 }}
           >
             <p className="text-brand-text-secondary text-lg leading-relaxed mb-6">
               {siteConfig.client.bio.refined}
             </p>
-            <p className="text-brand-text-secondary/70 leading-relaxed">
+            <p className="text-brand-text-secondary/70 leading-relaxed text-[0.9375rem]">
               {siteConfig.client.bio.full}
             </p>
           </motion.div>
 
-          {/* Credibility cards */}
+          {/* Portrait placeholder + disciplines */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="grid grid-cols-2 gap-4"
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="flex flex-col gap-5"
           >
-            {credibilityCards.map((card) => {
-              const Icon = card.icon;
-              return (
-                <div
-                  key={card.subtitle}
-                  className="card-cinematic p-5 text-center group"
-                >
-                  <Icon className="w-5 h-5 text-brand-accent mx-auto mb-3" />
-                  <div className="text-sm font-semibold text-brand-text leading-tight mb-0.5">
-                    {card.title}
-                  </div>
-                  <div className="text-sm font-medium text-brand-text-secondary leading-tight mb-1.5">
-                    {card.subtitle}
-                  </div>
-                  <div className="text-xs text-brand-text-secondary/60 leading-relaxed">
-                    {card.description}
-                  </div>
+            {/* Portrait placeholder — swap for a real photo of David */}
+            <div
+              className="relative aspect-[4/5] rounded-2xl overflow-hidden"
+              style={{ boxShadow: "0 0 0 1px rgba(255,255,255,0.07)" }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] via-[#141414] to-[#0C0C0C]" />
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+                <div className="w-14 h-14 rounded-full bg-brand-accent/10 border border-brand-accent/25 flex items-center justify-center">
+                  <User className="w-6 h-6 text-brand-accent" />
                 </div>
-              );
-            })}
+                <p className="text-xs text-brand-text-secondary tracking-wide">
+                  Portrait placeholder — add a photo of David
+                </p>
+              </div>
+            </div>
+
+            {/* Discipline tags */}
+            <div className="flex flex-wrap gap-2">
+              {siteConfig.client.roles.map((role) => (
+                <span
+                  key={role}
+                  className="px-3.5 py-1.5 rounded-full text-xs font-medium text-brand-text-secondary border border-brand-border bg-brand-bg-card"
+                >
+                  {role}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
       </div>
