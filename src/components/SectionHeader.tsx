@@ -21,7 +21,7 @@ export default function SectionHeader({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.6 }}
-      className={`mb-16 ${centered ? "text-center" : ""}`}
+      className={`mb-10 md:mb-12 ${centered ? "text-center" : ""}`}
     >
       {label && (
         <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-4">
@@ -32,7 +32,7 @@ export default function SectionHeader({
         {title}
       </h2>
       {subtitle && (
-        <p className="text-brand-text-secondary text-lg max-w-2xl mx-auto leading-relaxed">
+        <p className={`text-brand-text-secondary text-lg max-w-2xl leading-relaxed ${centered ? "mx-auto" : ""}`}>
           {subtitle}
         </p>
       )}

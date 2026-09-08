@@ -7,7 +7,7 @@ import { Menu, X, ArrowUpRight } from "lucide-react";
 const navLinks = [
   { label: "About",    href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Work",     href: "#work" },
+  { label: "Projects", href: "#work" },
   { label: "Process",  href: "#process" },
   { label: "FAQ",      href: "#faq" },
 ];
@@ -64,8 +64,8 @@ export default function Navbar() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <a href="#cta" className="btn-primary !py-2.5 !px-5 !text-sm gap-1.5">
-              Start a Project
+            <a href="#start-here" className="btn-primary !py-2.5 !px-5 !text-sm gap-1.5">
+              Book a Call
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
           </div>
@@ -116,11 +116,11 @@ export default function Navbar() {
               className="mt-10"
             >
               <a
-                href="#cta"
+                href="#start-here"
                 onClick={() => setMobileOpen(false)}
                 className="btn-primary w-full justify-center"
               >
-                Start a Project
+                Book a Call
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </motion.div>

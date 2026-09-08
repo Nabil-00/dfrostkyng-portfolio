@@ -24,6 +24,8 @@
   /* ── Typography ── */
   --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-body:    "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  /* System monospace for metadata / captions / step indices — no new web font */
+  --font-mono:    ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   /* ── Animations ── */
   --animate-fade-up:   fade-up 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
@@ -184,9 +186,15 @@
 }
 
 /* ── Section spacing ── */
-.section-padding    { padding: 6rem 1.5rem; }
-.section-padding-sm { padding: 4rem 1.5rem; }
-.section-padding-lg { padding: 8rem 1.5rem; }
+/* Tighter, mprez-like vertical rhythm — large type carries the pacing, not air. */
+.section-padding    { padding: 4.25rem 1.5rem; }
+.section-padding-sm { padding: 3rem 1.5rem; }
+.section-padding-lg { padding: 5.5rem 1.5rem; }
+@media (min-width: 768px) {
+  .section-padding    { padding: 5.5rem 2rem; }
+  .section-padding-sm { padding: 4rem 2rem; }
+  .section-padding-lg { padding: 7rem 2rem; }
+}
 
 /* ── Container ── */
 .container-cinematic {
@@ -238,6 +246,177 @@
   0%, 100% { transform: translateY(0); }
   50%       { transform: translateY(-8px); }
 }
+
+/* ══════════════════════════════════════════════════════════════════════
+   CINEMATIC MECHANICS (hero motion grid, tickers, showcase monitor)
+   Transforms only. Palette tokens only. No glows, no new colors.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── Media plate: 2.39:1 duotone letterboxed frame with mono caption ── */
+.plate {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--color-brand-border);
+  background: var(--color-brand-bg); /* letterbox = #0C0C0C, never pure black */
+  overflow: hidden;
+}
+.plate__frame {
+  position: relative;
+  aspect-ratio: 2.39 / 1;
+  overflow: hidden;
+}
+.plate__grade { position: absolute; inset: 0; }
+.plate__scan {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(12, 12, 12, 0.55) 2px,
+    rgba(12, 12, 12, 0.55) 3px
+  );
+}
+.plate__cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-silver);
+  border-top: 1px solid var(--color-brand-border);
+  background: var(--color-brand-bg);
+}
+.plate__cap-accent { color: var(--color-brand-accent); }
+
+/* ── Hero layered motion grid ── */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  overflow: hidden;
+}
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.hero-col { position: relative; overflow: hidden; }
+.hero-col__track { display: block; will-change: transform; }
+.hero-col__track > .plate { margin-bottom: 0.75rem; } /* gap baked in → seamless -50% loop */
+
+.hero-col--a { animation: plate-up   80s  linear infinite; }
+.hero-col--b { animation: plate-down 100s linear infinite; }
+.hero-col--c { animation: plate-up   60s  linear infinite; }
+.hero-col--d { animation: plate-down 80s  linear infinite; }
+.hero-col--e { animation: plate-up   100s linear infinite; }
+
+@keyframes plate-up   { from { transform: translateY(0);    } to { transform: translateY(-50%); } }
+@keyframes plate-down { from { transform: translateY(-50%); } to { transform: translateY(0);    } }
+
+/* ── Hero overlay: bg-0 ~72% + radial vignette (no pure black) ── */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 95% 75% at 40% 45%, transparent 30%, rgba(12, 12, 12, 0.6) 100%),
+    rgba(12, 12, 12, 0.72);
+}
+
+/* ── Static snapshot (mobile / reduced-motion): 2-row grid, heavier overlay ── */
+.hero-grid-static {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 0.6rem;
+  padding: 0.6rem;
+  overflow: hidden;
+}
+.hero-grid-static > .plate { height: 100%; }
+.hero-grid-static > .plate .plate__frame { height: 100%; aspect-ratio: auto; }
+
+@media (max-width: 767px) {
+  .hero-grid { display: none; }
+  .hero-grid-static { display: grid; }
+  .hero-overlay {
+    background:
+      radial-gradient(ellipse 95% 75% at 50% 45%, transparent 25%, rgba(12, 12, 12, 0.7) 100%),
+      rgba(12, 12, 12, 0.85);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-grid { display: none; }
+  .hero-grid-static { display: grid; }
+  .hero-overlay {
+    background:
+      radial-gradient(ellipse 95% 75% at 50% 45%, transparent 25%, rgba(12, 12, 12, 0.7) 100%),
+      rgba(12, 12, 12, 0.85);
+  }
+}
+
+/* ── Horizontal marquee ticker (shared: text ticker + dormant logo ticker) ── */
+.ticker-band {
+  background: var(--color-brand-bg-secondary);
+  border-top: 1px solid var(--color-brand-border-strong);
+  border-bottom: 1px solid var(--color-brand-border-strong);
+}
+.ticker { position: relative; overflow: hidden; width: 100%; }
+.ticker__track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: ticker-x 45s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker__track { animation-play-state: paused; }
+.ticker__group { display: flex; align-items: center; flex: none; }
+@keyframes ticker-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker__word {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-text);
+  white-space: nowrap;
+}
+.ticker__sep {
+  font-family: var(--font-mono);
+  color: var(--color-brand-accent);
+  padding: 0 1.25rem;
+  user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+  .ticker__group--dup { display: none; }
+}
+
+/* ── Sticky showcase monitor crossfade layers ── */
+.monitor__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.monitor__layer[data-active="true"] { opacity: 1; }
 
 /* ── Base styles ── */
 body {

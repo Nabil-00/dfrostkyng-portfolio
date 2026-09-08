@@ -1,8 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, ArrowRight } from "lucide-react";
-import { siteConfig } from "@/config/content";
+import { Calendar, ArrowRight } from "lucide-react";
 
 export default function CTABanner() {
   return (
@@ -26,23 +25,20 @@ export default function CTABanner() {
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#0C0C0C] leading-[1.1]">
-              Your brand has a story. Let&apos;s put it on screen.
+              Your brand has a story. Let&apos;s make it memorable.
             </h2>
             <p className="mt-4 text-[#0C0C0C]/70 text-base md:text-lg leading-relaxed">
-              Send a short brief and get an honest scope back — from a single edit to
-              a full-cycle brand film.
+              Book a 20-minute discovery call, or send a brief through the form below. Both land straight in David&apos;s inbox.
             </p>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
             <a
-              href={siteConfig.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#start-here"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-[#0C0C0C] text-brand-accent font-semibold text-sm rounded-full hover:bg-[#1A1A1A] transition-colors duration-200"
             >
-              <MessageCircle className="w-4 h-4" />
-              Message on Instagram
+              <Calendar className="w-4 h-4" />
+              Book a Discovery Call
             </a>
             <a
               href="#work"

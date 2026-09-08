@@ -39,7 +39,7 @@ export default function ProcessStep({
       </div>
 
       {/* Right: content */}
-      <div className={`pb-12 ${isLast ? "pb-0" : ""}`}>
+      <div className={`pb-10 ${isLast ? "pb-0" : ""}`}>
         <h3 className="text-xl font-semibold text-brand-text mb-2 tracking-tight">
           {title}
         </h3>

@@ -23,7 +23,7 @@ export default function FAQAccordion({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
-      className="border-b border-brand-border"
+      className="border-b border-brand-border-strong"
     >
       <button
         onClick={() => setOpen((prev) => !prev)}

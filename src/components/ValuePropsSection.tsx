@@ -1,40 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clapperboard, Palette, Zap, ShieldCheck } from "lucide-react";
+import { ClapperIcon, LensIcon, DeliveryIcon, ScopeIcon } from "./icons/FilmIcons";
 
 const pillars = [
   {
-    icon: Clapperboard,
+    icon: ClapperIcon,
     headline: "Cinematic storytelling",
     body:
-      "Every frame is intentional. We bring narrative structure, lighting design, and editorial precision to transform your ideas into visuals that hold attention from first frame to last.",
+      "Every frame is intentional. Narrative structure, lighting design, and editorial precision turn an idea into visuals that hold attention from first frame to last.",
     cta: "View film work",
     href: "#work",
   },
   {
-    icon: Palette,
-    headline: "Your brand, elevated",
+    icon: LensIcon,
+    headline: "Personalised branding",
     body:
-      "We align visual identity with your brand goals — cohesive, intentional, and distinctive. No generic output. Every project looks and feels unmistakably yours.",
+      "Visual identity and brand goals stay aligned throughout. The output is distinctive, not generic, and unmistakably yours.",
     cta: "Explore services",
     href: "#services",
   },
   {
-    icon: Zap,
+    icon: DeliveryIcon,
     headline: "Full-cycle delivery",
     body:
-      "From concept to final export — direction, cinematography, editing, color grading, and sound design. One creative partner for the entire pipeline.",
+      "Concept, cinematography, editing, color, sound. One person managing the whole pipeline, so nothing gets lost in handoffs.",
     cta: "See the process",
     href: "#process",
   },
   {
-    icon: ShieldCheck,
+    icon: ScopeIcon,
     headline: "Commercial-grade results",
     body:
-      "A proven track record of leading distributed teams and delivering high-impact campaigns for brands, creators, and organizations across industries.",
-    cta: "Start a project",
-    href: "#cta",
+      "A track record of leading distributed teams and delivering brand campaigns for creators and organizations across industries.",
+    cta: "Book a call",
+    href: "#start-here",
   },
 ];
 
@@ -54,10 +54,10 @@ export default function ValuePropsSection() {
             Why David
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-text tracking-tight mb-4">
-            What sets this work apart
+            Why Bold Brands Choose Us
           </h2>
           <p className="text-brand-text-secondary text-lg max-w-2xl mx-auto leading-relaxed">
-            Not just a camera operator — a strategic creative partner who understands story, brand, and the audience you need to move.
+            You’ll be working with a creative team who study your story, brand, and the audience, and deliver results.
           </p>
         </motion.div>
 
@@ -74,9 +74,12 @@ export default function ValuePropsSection() {
                 transition={{ duration: 0.6, delay: i * 0.1 }}
                 className="card-obsidian p-8 md:p-10 group flex flex-col gap-6"
               >
-                {/* Icon */}
-                <div className="w-11 h-11 rounded-xl bg-brand-accent-dim border border-brand-accent/20 flex items-center justify-center group-hover:border-brand-accent/35 transition-all duration-300">
-                  <Icon className="w-5 h-5 text-brand-accent" />
+                {/* Mono-index line with film-vernacular anchor icon */}
+                <div className="flex items-center gap-3">
+                  <Icon size={24} className="text-brand-silver shrink-0" />
+                  <span className="font-mono text-xs tracking-[0.2em] text-brand-silver-muted">
+                    W/{String(i + 1).padStart(2, "0")}
+                  </span>
                 </div>
 
                 {/* Copy */}

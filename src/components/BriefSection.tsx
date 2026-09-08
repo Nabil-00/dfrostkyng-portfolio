@@ -1,15 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Check, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Check, Calendar, Mail, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/content";
 
 export default function BriefSection() {
+  const briefMailto = `mailto:contact@dfrostkyng.com?subject=Project%20Brief%20%E2%80%94%20David%20Damasus&body=Hi%20David,%0A%0AHere%20is%20a%20brief%20for%20a%20new%20video%20project:%0A%0A1.%20What%20we're%20making%20and%20who%20it's%20for:%0A%0A2.%20The%20goal%20or%20reaction%20we%20want:%0A%0A3.%20Rough%20timeline%20and%20any%20hard%20deadlines:%0A%0A4.%20Deliverables%20and%20formats%20needed:%0A%0A5.%20Ballpark%20budget%20range:%0A%0A`;
+
   return (
-    <section id="brief" className="section-padding bg-brand-bg-secondary">
+    <section id="start-here" className="section-padding bg-brand-bg-secondary scroll-mt-16">
+      {/* Anchor for backwards compatibility */}
+      <div id="brief" className="sr-only" />
       <div className="container-cinematic">
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          {/* Left: copy + CTA */}
+          {/* Left: copy + dual CTAs */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -17,24 +21,35 @@ export default function BriefSection() {
             transition={{ duration: 0.7 }}
           >
             <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-4">
-              Start here
+              Start Here
             </span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-brand-text tracking-tight mb-5 leading-tight">
-              {siteConfig.brief.heading}
+              Ready to take your videos from boring to &ldquo;crazy good&rdquo;?
             </h2>
             <p className="text-brand-text-secondary text-lg leading-relaxed mb-8 max-w-lg">
-              {siteConfig.brief.subtext}
+              Book a 20-minute discovery call, or send an email and get a scope back, from a single edit to a full-cycle brand film.
             </p>
-            <a
-              href={siteConfig.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Send a brief on Instagram
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+              <a
+                href={siteConfig.socials.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary justify-center gap-2"
+              >
+                <Calendar className="w-4 h-4" />
+                Book a Discovery Call
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href={briefMailto}
+                className="btn-secondary justify-center gap-2"
+              >
+                <Mail className="w-4 h-4" />
+                Send a Brief
+              </a>
+            </div>
           </motion.div>
 
           {/* Right: checklist card */}

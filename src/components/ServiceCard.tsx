@@ -1,25 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  Clapperboard,
-  Film,
-  Camera,
-  Palette,
-  Megaphone,
-  Sliders,
-  ArrowUpRight,
-  LucideIcon,
-} from "lucide-react";
-
-const iconMap: Record<string, LucideIcon> = {
-  Clapperboard,
-  Film,
-  Camera,
-  Palette,
-  Megaphone,
-  Sliders,
-};
+import { ArrowUpRight } from "lucide-react";
+import { filmIcons, ClapperIcon, type FilmIconName } from "./icons/FilmIcons";
 
 interface ServiceCardProps {
   title: string;
@@ -34,7 +17,7 @@ export default function ServiceCard({
   icon,
   index,
 }: ServiceCardProps) {
-  const Icon = iconMap[icon] || Film;
+  const Icon = filmIcons[icon as FilmIconName] ?? ClapperIcon;
 
   return (
     <motion.div
@@ -44,9 +27,12 @@ export default function ServiceCard({
       transition={{ duration: 0.55, delay: index * 0.08 }}
       className="card-obsidian p-7 group flex flex-col gap-5 cursor-pointer"
     >
-      {/* Icon */}
-      <div className="w-11 h-11 rounded-xl bg-brand-accent-dim border border-brand-accent/20 flex items-center justify-center group-hover:border-brand-accent/35 group-hover:bg-brand-accent/15 transition-all duration-300">
-        <Icon className="w-5 h-5 text-brand-accent" />
+      {/* Mono-index line with film-vernacular anchor icon */}
+      <div className="flex items-center gap-3">
+        <Icon size={24} className="text-brand-silver shrink-0" />
+        <span className="font-mono text-xs tracking-[0.2em] text-brand-silver-muted">
+          S/{String(index + 1).padStart(2, "0")}
+        </span>
       </div>
 
       {/* Text */}

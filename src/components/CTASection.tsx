@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MessageCircle, ArrowUpRight } from "lucide-react";
+import { Calendar, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/content";
 import SocialLinks from "./SocialLinks";
 
@@ -14,7 +14,7 @@ export default function CTASection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-3xl p-10 md:p-16 lg:p-20"
+          className="relative overflow-hidden rounded-3xl p-10 md:p-12 lg:p-16"
           style={{
             background: "linear-gradient(135deg, #191919 0%, #141414 100%)",
             boxShadow: "0 0 0 1px rgba(255,255,255,0.08), 0 32px 80px rgba(0,0,0,0.4)",
@@ -41,14 +41,12 @@ export default function CTASection() {
 
             {/* Primary CTA */}
             <motion.a
-              href={siteConfig.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#start-here"
               whileHover={{ scale: 1.02, y: -2 }}
               whileTap={{ scale: 0.98 }}
-              className="btn-primary text-base px-8 py-4 inline-flex"
+              className="btn-primary text-base px-8 py-4 inline-flex items-center gap-2"
             >
-              <MessageCircle className="w-5 h-5" />
+              <Calendar className="w-5 h-5" />
               {siteConfig.cta.buttonText}
               <ArrowUpRight className="w-4 h-4 ml-0.5" />
             </motion.a>

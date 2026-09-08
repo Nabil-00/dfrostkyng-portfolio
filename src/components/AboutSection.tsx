@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { User, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/content";
 
 export default function AboutSection() {
@@ -14,7 +14,7 @@ export default function AboutSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mb-14"
+          className="mb-10 md:mb-12"
         >
           <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-brand-accent mb-4">
             About
@@ -31,13 +31,34 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.7 }}
+            className="flex flex-col gap-5"
           >
-            <p className="text-brand-text-secondary text-lg leading-relaxed mb-6">
-              {siteConfig.client.bio.refined}
-            </p>
-            <p className="text-brand-text-secondary/70 leading-relaxed text-[0.9375rem]">
-              {siteConfig.client.bio.full}
-            </p>
+            {siteConfig.client.bio.paragraphs.map((p, idx) => (
+              <p
+                key={idx}
+                className={
+                  idx === 0
+                    ? "text-brand-text text-lg leading-relaxed font-medium"
+                    : "text-brand-text-secondary leading-relaxed text-[0.9375rem]"
+                }
+              >
+                {p}
+              </p>
+            ))}
+
+            {/* Below about CTA */}
+            <div className="mt-4 pt-6 border-t border-brand-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <span className="text-sm text-brand-text-secondary">
+                Some projects need more than one person.
+              </span>
+              <a
+                href="/team"
+                className="btn-secondary !py-2 !px-4 !text-xs gap-1.5 inline-flex items-center group"
+              >
+                Meet My Team
+                <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </a>
+            </div>
           </motion.div>
 
           {/* Portrait placeholder + disciplines */}

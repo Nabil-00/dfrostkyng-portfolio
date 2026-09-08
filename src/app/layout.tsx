@@ -2,25 +2,31 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "David Damasus — Filmmaker | Creative Director | Cinematographer",
+  title: "David Damasus | Filmmaker & Cinematographer in Lagos, Nigeria",
   description:
-    "David Damasus (Dfrostkyng) is a multi-disciplinary filmmaker, video editor, creative director, and cinematographer crafting cinematic visuals and brand stories that move audiences.",
+    "David Damasus is a Lagos-based filmmaker, video editor, and cinematographer directing brand films and commercial video that make audiences stop scrolling and pay attention.",
   keywords: [
-    "filmmaker",
-    "video editor",
-    "creative director",
-    "cinematographer",
+    "videographer Lagos",
+    "cinematographer Nigeria",
+    "video editor Lagos",
+    "filmmaker Nigeria",
+    "brand film production",
+    "commercial video Lagos",
+    "creative director Lagos",
     "David Damasus",
     "Dfrostkyng",
-    "film production",
-    "commercial campaigns",
-    "post-production",
   ],
   openGraph: {
-    title: "David Damasus — Filmmaker | Creative Director",
+    title: "David Damasus, Filmmaker & Cinematographer, Lagos",
     description:
-      "Crafting cinematic visuals, brand stories, and motion-led experiences for audiences that do not scroll past ordinary.",
+      "Directing brand films, commercials, and cinematic video for brands and creators across Nigeria and beyond.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "David Damasus, Filmmaker & Cinematographer, Lagos",
+    description:
+      "Directing brand films, commercials, and cinematic video for brands and creators across Nigeria and beyond.",
   },
 };
 

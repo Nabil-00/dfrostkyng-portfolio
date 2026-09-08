@@ -1,3 +1,13 @@
+export type Testimonial = {
+  /** Brand or organization line (mono, top of card). No logos. */
+  brand: string;
+  /** Mono initials block used in place of an avatar (we don't have photos). */
+  initials: string;
+  quote: string;
+  author: string;
+  role: string;
+};
+
 export const siteConfig = {
   client: {
     name: "David Damasus",
@@ -5,17 +15,27 @@ export const siteConfig = {
     roles: ["Filmmaker", "Video Editor", "Creative Director", "Cinematographer"],
     // Agency-style headline + subheadline (used by the hero)
     headline:
-      "Visual stories built for brands, creators, and audiences that do not scroll past ordinary.",
+      "Scroll-stopping Videos For Bold Brands",
     subheadline:
-      "David Damasus blends filmmaking, editing, creative direction, and cinematography to turn brand goals into high-impact moving pictures.",
+      "From creative direction, cinematography, to editing and delivery, I turn your brand story into memorable, high-impact videos for your audience.",
     tagline:
-      "Crafting cinematic visuals, brand stories, and motion-led experiences for audiences that do not scroll past ordinary.",
+      "Filmmaker and cinematographer directing brand films and commercial video from Lagos, Nigeria.",
     bio: {
       short:
         "Multi-disciplinary Creative Director and Filmmaker with over a decade of collective experience in Film and Design.",
       full: "Dynamic, multi-disciplinary Creative Director and Filmmaker with over a decade of collective experience in Film and Design Industry. Seamlessly blends design psychology and visual identity architecture with high-end cinematic execution. Proven track record of leading distributed media teams, directing commercial brand campaigns, and steering full-cycle video pipelines from concept and storyboarding to advanced editing, color grading, and sound design. A strategic visual storyteller adept at operating in remote, agile environments to translate complex brand goals into high-impact moving pictures that drive global audience engagement.",
       refined:
         "David Damasus is a multi-disciplinary filmmaker, video editor, creative director, and cinematographer with over a decade of collective experience across film and design. His work blends design psychology, visual identity architecture, and cinematic execution to help brands, creators, and organizations turn ideas into moving pictures with emotional weight, clarity, and audience impact.",
+      paragraphs: [
+        "A decade behind the camera and inside the timeline: directing, shooting, editing, grading, mixing. Based in Lagos, working with brands and creators across Nigeria and remotely worldwide.",
+        "Every project starts the same way: understand the story, then find the visual language that tells it. That approach has carried the work from single-camera shoots to full commercial campaigns, directing distributed crews, running the edit, and delivering a finished piece that holds attention and says something clear.",
+        "Working remotely, in agile teams, on tight timelines is the norm, not the exception. The work still has to look like nothing else in the feed.",
+      ],
+      teamCta: {
+        text: "Some projects need more than one person.",
+        buttonText: "Meet My Team",
+        href: "/team",
+      },
     },
     // Scannable, defensible facts (drawn directly from the bio). No unconfirmed numbers.
     facts: [
@@ -25,6 +45,36 @@ export const siteConfig = {
       { value: "Remote-Ready", label: "Leading distributed media teams" },
     ],
   },
+
+  // Disciplines — powers the marquee ticker under the hero. Our own craft list,
+  // rendered in the display face with mono separators. Not a slogan.
+  disciplines: [
+    "Film",
+    "Creative Direction",
+    "Cinematography",
+    "Edit",
+    "Color",
+    "Sound",
+  ],
+
+  // Mono metadata captions baked into the hero media plates + the showcase monitor.
+  // Frame-slug style, drawn from our own craft vocabulary — no reference text.
+  plateCaptions: [
+    "SC 01 · 2.39:1",
+    "24 FPS · A-CAM",
+    "CONCEPT",
+    "GRADE · LOG",
+    "SC 04 · TAKE 02",
+    "COLOR PASS",
+    "SOUND · MIX",
+    "EDIT · V2",
+    "48 FPS · B-CAM",
+    "DELIVERY · MASTER",
+  ],
+
+  // Dormant trust ticker feed. Intentionally empty — <LogoTicker> renders null
+  // until real, authorized marks are supplied. Do not populate with placeholders.
+  trustLogos: [] as { name: string; src: string }[],
 
   socials: {
     tiktok: "https://www.tiktok.com/@dfrostkyng?_r=1&_t=ZS-97j0yFIuFkq",
@@ -37,38 +87,38 @@ export const siteConfig = {
     {
       title: "Film Direction",
       description:
-        "End-to-end creative direction for narrative, commercial, and brand films. From concept to final cut, every frame serves the story.",
-      icon: "Clapperboard",
+        "Direction for narrative, commercial, and brand films. From concept to final cut, every frame serves the story.",
+      icon: "Clapper",
     },
     {
       title: "Video Editing",
       description:
-        "Precision post-production editing with advanced pacing, transitions, and narrative structure that holds attention from first frame to last.",
-      icon: "Film",
+        "Post-production editing with pacing, transitions, and structure built to hold attention from first frame to last.",
+      icon: "Timeline",
     },
     {
       title: "Cinematography",
       description:
-        "Visual storytelling through intentional composition, lighting design, and camera movement that elevates every project.",
-      icon: "Camera",
+        "Composition, lighting, and camera movement: the visual foundation every other decision builds on.",
+      icon: "Lens",
     },
     {
       title: "Creative Direction",
       description:
-        "Strategic creative oversight that aligns visual identity with brand goals — ensuring every output feels cohesive and intentional.",
-      icon: "Palette",
+        "Oversight that keeps visual identity and brand goals aligned, so the output feels cohesive and intentional.",
+      icon: "Scope",
     },
     {
       title: "Commercial Campaigns",
       description:
-        "Full-cycle campaign production for brands — concept development, shooting, editing, and delivery of high-conversion ad creative.",
-      icon: "Megaphone",
+        "Full-cycle production for brands: concept, shoot, edit, and delivery of ad creative built to convert.",
+      icon: "Delivery",
     },
     {
       title: "Post-Production",
       description:
-        "Advanced color grading, sound design, VFX integration, and mastering for broadcast, digital, and cinema.",
-      icon: "Sliders",
+        "Color grading, sound design, VFX integration, and mastering for broadcast, digital, and cinema delivery.",
+      icon: "Waveform",
     },
   ],
 
@@ -77,31 +127,31 @@ export const siteConfig = {
       step: "01",
       title: "Discovery",
       description:
-        "Deep-dive consultation to understand your brand, audience, goals, and the emotional response you want to evoke.",
+        "Understanding the brand, audience, goals, and the reaction the video needs to land.",
     },
     {
       step: "02",
       title: "Concept & Storyboard",
       description:
-        "Translating ideas into visual narratives with detailed storyboards, mood boards, and creative treatment decks.",
+        "Visual narrative, mood boards, and a creative treatment before a single frame is shot.",
     },
     {
       step: "03",
       title: "Shoot / Direction",
       description:
-        "On-set or remote direction with full cinematography, lighting, and production management for flawless capture.",
+        "On-set or remote direction, full cinematography and lighting, flawless capture.",
     },
     {
       step: "04",
       title: "Edit & Polish",
       description:
-        "Iterative editing with color grading, sound design, motion graphics, and client feedback loops until every frame is intentional.",
+        "Iterative editing, color grading, sound design, feedback loops until every frame is intentional.",
     },
     {
       step: "05",
       title: "Delivery",
       description:
-        "Final mastering in all required formats — broadcast-ready, social-optimized, or cinema-grade — delivered on time.",
+        "Final mastering in every required format: broadcast-ready, social-optimized, or cinema-grade.",
     },
   ],
 
@@ -169,11 +219,14 @@ export const siteConfig = {
     { title: "Remote Direction", description: "Directing distributed crews across time zones." },
   ],
 
-  // "Start with a brief" lead-magnet section.
+  // "Start Here" lead-magnet section (replaces "Start with a brief").
   brief: {
-    heading: "Start with a brief",
+    eyebrow: "Start Here",
+    heading: "Ready to take your videos from boring to “crazy good”?",
     subtext:
-      "The fastest way to a quote is a short brief. Send these five things on Instagram and you'll get a clear, honest scope back.",
+      "Book a 20-minute discovery call, or send an email and get a scope back, from a single edit to a full-cycle brand film.",
+    primaryCtaText: "Book a Discovery Call",
+    secondaryCtaText: "Send a Brief",
     checklist: [
       "What you're making and who it's for",
       "The goal or the reaction you want",
@@ -181,6 +234,21 @@ export const siteConfig = {
       "Deliverables and formats you need",
       "A ballpark budget range, if you have one",
     ],
+  },
+
+  midPageCta: {
+    heading: "Your brand has a story. Let's make it memorable.",
+    subtext:
+      "Book a 20-minute discovery call, or send a brief through the form below. Both land straight in David's inbox.",
+    primaryCtaText: "Book a Discovery Call",
+    secondaryCtaText: "View Selected Work",
+  },
+
+  selectedWorks: {
+    eyebrow: "Selected Works",
+    heading: "Projects that tell stories",
+    subtext:
+      "Real work across film, commercial, and digital. Case studies added as projects publish.",
   },
 
   faq: [
@@ -216,11 +284,20 @@ export const siteConfig = {
     },
   ],
 
+  // Collaborators / testimonials. Section copy is final; the data feed is
+  // intentionally EMPTY — <TestimonialCarousel> renders null until real,
+  // authorized quotes exist. Do not add sample or mock entries.
+  testimonialsSection: {
+    eyebrow: "SC 07 / COLLABORATORS",
+    heading: "What partners say",
+  },
+  testimonials: [] as Testimonial[],
+
   cta: {
-    heading: "Ready to make something that moves people?",
+    heading: "Ready to make scroll-stopping and memorable videos?",
     subtext:
-      "Let's build a visual story that your audience won't scroll past. Share your vision and I'll help you bring it to life.",
-    buttonText: "Message on Instagram",
+      "Book a call and let's turn your brand's story into video that gets seen, watched, and remembered.",
+    buttonText: "Book a Discovery Call",
   },
 };
 

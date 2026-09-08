@@ -1,130 +1,91 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Eye, MessageCircle, Play } from "lucide-react";
+import { Eye, Calendar } from "lucide-react";
 import { siteConfig } from "@/config/content";
+import HeroMediaGrid from "./HeroMediaGrid";
 import SocialLinks from "./SocialLinks";
 
 export default function Hero() {
   return (
-    <section className="relative flex flex-col items-center overflow-hidden pt-32 pb-20 md:pt-40">
-      {/* Background layers */}
-      <div className="absolute inset-0 bg-radial-gold" />
-      <div
-        className="absolute inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(255,255,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.15) 1px, transparent 1px)",
-          backgroundSize: "100px 100px",
-        }}
-      />
+    <section className="relative flex items-center overflow-hidden min-h-[100svh] pt-24 pb-16 md:pt-28 md:pb-20">
+      {/* Z-0 — layered motion grid of media plates (edge-to-edge) */}
+      <HeroMediaGrid />
 
-      <div className="container-cinematic relative z-10 text-center">
-        {/* Credibility badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="flex justify-center mb-8"
-        >
-          <span className="badge-credibility">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
-            Cinematic Direction • Editing • Brand Films
-          </span>
-        </motion.div>
+      {/* Z-10 — charcoal overlay + radial vignette (no pure black) */}
+      <div className="hero-overlay" />
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-brand-text mb-6"
-        >
-          Visual stories built for brands, creators, and audiences that{" "}
-          <span className="text-gradient-gold">don&apos;t scroll past ordinary.</span>
-        </motion.h1>
-
-        {/* Subheadline */}
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.45 }}
-          className="text-base md:text-lg text-brand-text-secondary max-w-2xl mx-auto mb-10 leading-relaxed"
-        >
-          {siteConfig.client.subheadline}
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-10"
-        >
-          <a href="#work" className="btn-primary w-full sm:w-auto justify-center">
-            <Eye className="w-4 h-4" />
-            View Selected Work
-          </a>
-          <a
-            href={siteConfig.socials.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary w-full sm:w-auto justify-center"
+      {/* Z-20 — static, left-aligned hero text block + CTAs */}
+      <div className="container-cinematic relative z-20">
+        <div className="max-w-4xl text-left">
+          {/* Credibility badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="flex mb-6"
           >
-            <MessageCircle className="w-4 h-4" />
-            Message on Instagram
-          </a>
-        </motion.div>
+            <span className="badge-credibility">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand-accent" />
+              Cinematic Direction • Editing • Brand Films
+            </span>
+          </motion.div>
 
-        {/* Social row */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.8 }}
-          className="flex flex-col items-center gap-3 mb-16"
-        >
-          <SocialLinks iconClassName="w-5 h-5" className="gap-5 justify-center" />
-          <p className="text-xs text-brand-text-secondary tracking-wider uppercase">
-            Follow @dfrostkyng
-          </p>
-        </motion.div>
-      </div>
+          {/* Headline — flat gold accent, no gradient text */}
+          <motion.h1
+            initial={{ opacity: 0, y: 28 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-4xl text-[2.75rem] leading-[1.0] sm:text-5xl md:text-6xl lg:text-[5rem] xl:text-[5.5rem] font-extrabold tracking-[-0.03em] text-brand-text mb-6"
+          >
+            Scroll-stopping Videos For{" "}
+            <span className="text-brand-accent">Bold Brands</span>
+          </motion.h1>
 
-      {/* Showreel / media placeholder — the site's single showreel slot */}
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className="container-cinematic relative z-10"
-      >
-        <div
-          className="relative aspect-video max-w-5xl mx-auto rounded-2xl overflow-hidden group cursor-pointer"
-          style={{
-            boxShadow:
-              "0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.07)",
-          }}
-        >
-          {/* Gradient placeholder */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#1A1A1A] via-[#141414] to-[#0C0C0C]" />
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{
-              backgroundImage:
-                "repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.03) 2px, rgba(255,255,255,0.03) 4px)",
-            }}
-          />
+          {/* Subheadline */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="text-base md:text-lg text-brand-text-secondary max-w-2xl mb-8 leading-relaxed"
+          >
+            {siteConfig.client.subheadline}
+          </motion.p>
 
-          {/* Play affordance */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 px-6 text-center">
-            <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center backdrop-blur-sm group-hover:bg-brand-accent/25 group-hover:border-brand-accent/50 transition-all duration-300">
-              <Play className="w-8 h-8 md:w-9 md:h-9 text-brand-accent ml-1" />
-            </div>
-            <p className="text-brand-text-secondary text-xs md:text-sm tracking-wide">
-              Showreel placeholder — replace with Vimeo / YouTube embed
+          {/* CTAs */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4 mb-8"
+          >
+            <a href="#start-here" className="btn-primary w-full sm:w-auto justify-center">
+              <Calendar className="w-4 h-4" />
+              Book a Discovery Call
+            </a>
+            <a
+              href="#work"
+              className="btn-secondary w-full sm:w-auto justify-center"
+            >
+              <Eye className="w-4 h-4" />
+              View Projects
+            </a>
+          </motion.div>
+
+          {/* Social row */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="flex flex-col items-start gap-3"
+          >
+            <SocialLinks iconClassName="w-5 h-5" className="gap-5" />
+            <p className="text-xs text-brand-text-secondary tracking-wider uppercase">
+              Follow @dfrostkyng
             </p>
-          </div>
+          </motion.div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }
